@@ -8,14 +8,16 @@ const {
     getExpenseById,
     updateExpense,
     deleteExpense,
+    getExpenseByCategory,
     deleteExpensesByCategory
 } = require('../controllers/expenseController');
 
 router.get('/', getExpenses);
 router.post('/', addExpense);
+router.delete('/category', deleteExpensesByCategory);
 router.get('/:id', getExpenseById);
 router.put('/:id', updateExpense);
 router.delete('/:id', deleteExpense);
-router.delete('/category/:category', deleteExpensesByCategory);
+
 
 module.exports = router;
